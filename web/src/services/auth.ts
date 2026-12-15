@@ -1,5 +1,6 @@
 import { api } from "./api";
 import type { AuthResponse, AuthUser, ProfileData, UserData } from "../types";
+import { isNumber, isRecord } from "../lib/parsing";
 
 class AuthService {
   async login(email: string, password: string): Promise<AuthResponse> {
@@ -45,12 +46,12 @@ class AuthService {
     try {
       // Check if token is expired (basic check)
       const payload: unknown = JSON.parse(atob(token.split(".")[1] ?? ""));
-      if (typeof payload !== "object" || payload === null || !("exp" in payload)) {
+      if (!isRecord(payload) || !("exp" in payload)) {
         return false;
       }
       const expiration = payload.exp;
       const currentTime = Date.now() / 1000;
-      return typeof expiration === "number" && expiration > currentTime;
+      return isNumber(expiration) && expiration > currentTime;
     } catch {
       return false;
     }

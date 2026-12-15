@@ -4,6 +4,7 @@ import { triggerHapticFeedback } from "../utils/mobileUtils";
 import { userAPI } from "../services/api";
 import "./UserProfile.css";
 import type { ProfileData } from "../types";
+import { isString } from "../lib/parsing";
 
 
 
@@ -106,7 +107,7 @@ const UserProfile = () => {
       });
     } else {
       const textFields = ["username", "email", "first_name", "last_name", "phone", "date_of_birth", "accessibility_needs"] as const;
-      if (textFields.some((textField) => textField === field) && typeof value === "string") {
+      if (textFields.some((textField) => textField === field) && isString(value)) {
         setProfileData((prev) => ({ ...prev, [field]: value } as ProfileData));
       }
     }
@@ -135,7 +136,7 @@ const UserProfile = () => {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        if (typeof reader.result === "string") setAvatarPreview(reader.result);
+        if (isString(reader.result)) setAvatarPreview(reader.result);
       };
       reader.readAsDataURL(file);
     }

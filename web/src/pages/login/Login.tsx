@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import Button from "../components/ui/Button";
-import Input from "../components/ui/Input";
+import { useAuth } from "../../contexts/AuthContext";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
 import "./Login.css";
 import {
   validatePassword,
   validateEmail,
   type ErrorMessage,
   validateRequiredField,
-} from "../lib/form/formValidation";
+} from "../../lib/form/formValidation";
 
 const Login = () => {
   const [formData, setFormData] = useState<{ email: string; password: string }>(

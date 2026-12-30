@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import Button from "../components/ui/Button";
-import Input from "../components/ui/Input";
+import { useAuth } from "../../contexts/AuthContext";
+import Button from "../../components/ui/Button";
+import Input from "../../components/ui/Input";
 import "./Register.css";
 import {
   type RegistrationFormFields,
   type ErrorMessage,
   validateInputRegistrationFormFields,
-} from "../lib/form/formValidation";
+} from "../../lib/form/formValidation";
 
 const Register = () => {
   const [formData, setFormData] = useState<RegistrationFormFields>({

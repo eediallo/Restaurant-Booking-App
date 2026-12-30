@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../../../contexts/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
-import { api } from "../services/api";
+import { api } from "../../../services/api";
 import type {
   AvailabilitySlot,
   BookingConfirmation,
   PendingBooking,
   Restaurant,
-} from "../types";
-import Input from "../components/ui/Input";
+} from "../../../types";
+import Input from "../../../components/ui/Input";
 import "./BookingForm.css";
 
 const BookingForm = () => {

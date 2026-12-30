@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import { api } from "../services/api";
-import BookingCard from "../components/BookingCard";
-import type { BookingCardData } from "../components/BookingCard";
-import type { Booking, CancellationReason } from "../types";
+import { useAuth } from "../../../contexts/AuthContext";
+import { api } from "../../../services/api";
+import BookingCard from "../../bookingCard/BookingCard";
+import type { BookingCardData } from "../../bookingCard/BookingCard";
+import type { Booking, CancellationReason } from "../../../types";
 import "./Dashboard.css";
 
 const Dashboard = () => {

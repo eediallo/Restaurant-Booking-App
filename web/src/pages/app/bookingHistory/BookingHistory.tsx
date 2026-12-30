@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../services/api";
-import type { Booking, BookingHistoryPage } from "../types";
+import { api } from "../../../services/api";
+import type { Booking, BookingHistoryPage } from "../../../types";
 import "./BookingHistory.css";
 
 const BookingHistory = () => {

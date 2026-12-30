@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "./BookingTemplates.css";
-import { useAuth } from "../contexts/AuthContext";
-import type { BookingTemplate, BookingTemplatePreset } from "../types";
+import { useAuth } from "../../contexts/AuthContext";
+import type { BookingTemplate, BookingTemplatePreset } from "../../types";
 import "./BookingTemplates.css";
-import { isRecord, isString, isNumber, isNumberOrString, isUndefinedOrString } from "../lib/parsing"
+import { isRecord, isString, isNumber, isNumberOrString, isUndefinedOrString } from "../../lib/parsing"
 
 const isBookingTemplate = (value: unknown): value is BookingTemplate => {
   if (!isRecord(value)) return false;

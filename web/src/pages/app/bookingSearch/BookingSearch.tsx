@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, useParams } from "react-router-dom";
-import { api } from "../services/api";
-import type { AvailabilitySearchResponse, AvailabilitySlot, Restaurant, RestaurantListResponse } from "../types";
+import { api } from "../../../services/api";
+import type { AvailabilitySearchResponse, AvailabilitySlot, Restaurant, RestaurantListResponse } from "../../../types";
 import "./BookingSearch.css";
 
 const BookingSearch = () => {

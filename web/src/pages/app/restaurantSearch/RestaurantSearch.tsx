@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../services/api";
-import type { Restaurant, RestaurantListResponse } from "../types";
+import { api } from "../../../services/api";
+import type { Restaurant, RestaurantListResponse } from "../../../types";
 import "./RestaurantSearch.css";
 
 const RestaurantSearch = () => {

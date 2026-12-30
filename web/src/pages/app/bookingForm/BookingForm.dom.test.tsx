@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("../contexts/AuthContext", () => ({
+vi.mock("../../../contexts/AuthContext", () => ({
   useAuth: () => ({
     user: mocks.user,
   }),
@@ -30,7 +30,7 @@ vi.mock("react-router-dom", () => ({
   useLocation: () => ({ state: mocks.locationState }),
 }));
 
-vi.mock("../services/api", () => ({
+vi.mock("../../../services/api", () => ({
   api: { post: mocks.post },
 }));
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { api } from "../services/api";
-import type { Restaurant } from "../types";
+import { api } from "../../../services/api";
+import type { Restaurant } from "../../../types";
 import "./RestaurantDetails.css";
 
 const RestaurantDetails = () => {

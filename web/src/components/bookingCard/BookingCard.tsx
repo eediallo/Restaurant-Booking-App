@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { useSwipeGesture, triggerHapticFeedback } from "../utils/mobileUtils";
-import type { Booking } from "../types";
+import { useSwipeGesture, triggerHapticFeedback } from "../../utils/mobileUtils";
+import type { Booking } from "../../types";
 
 export type BookingCardData = Booking;
 

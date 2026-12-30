@@ -4,16 +4,17 @@ import "./BookingTemplates.css";
 import { useAuth } from "../contexts/AuthContext";
 import type { BookingTemplate, BookingTemplatePreset } from "../types";
 import "./BookingTemplates.css";
+import { isRecord, isString, isNumber, isNumberOrString, isUndefinedOrString } from "../lib/parsing"
 
 const isBookingTemplate = (value: unknown): value is BookingTemplate => {
-  if (typeof value !== "object" || value === null) return false;
+  if (!isRecord(value)) return false;
   const template = value as Record<string, unknown>;
   return (
-    (typeof template.id === "number" || typeof template.id === "string") &&
-    typeof template.name === "string" &&
-    typeof template.party_size === "number" &&
-    (template.preferred_time === undefined || typeof template.preferred_time === "string") &&
-    (template.special_requests === undefined || typeof template.special_requests === "string")
+    (isNumberOrString(template.id)) &&
+     isString(template.name) &&
+    isNumber(template.party_size) &&
+    isUndefinedOrString(template.preferred_time ) &&
+    isUndefinedOrString(template.special_requests)
   );
 };
 
